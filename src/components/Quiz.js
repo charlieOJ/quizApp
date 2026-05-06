@@ -1,14 +1,14 @@
 import { useState, useCallback } from "react";
 import QUESTIONS from "../data/questions";
-import quizCompleteImg from "../assets/quiz-complete.png";
-import Timer from "./Timer";
+import Question from "./Question";
+import Summary from "./Summary";
 
 const Quiz = () => {
   const [userAnswers, setUserAnswers] = useState([]);
 
   const activeQuestionIndex = userAnswers.length;
   const activeQuestion = QUESTIONS[activeQuestionIndex];
-  const quizIsComplete = activeQuestionIndex === QUESTIONS.length;
+  const quizIsComplete = activeQuestionIndex === QUESTIONS.length - 1;
 
   const handleSelectedAnswer = useCallback(answer => {
     setUserAnswers(prev => [...prev, answer]);
@@ -21,33 +21,16 @@ const Quiz = () => {
     [handleSelectedAnswer],
   );
 
-  if (quizIsComplete)
-    return (
-      <div id="summary">
-        <img src={quizCompleteImg} alt="Trophy icon" />
-        <h2>Quiz complete !</h2>
-      </div>
-    );
-
-  const shuffleAnswers = [...activeQuestion.answers];
-  shuffleAnswers.sort(() => Math.random() - 0.5);
+  if (quizIsComplete) return <Summary userAnswers={userAnswers} />;
 
   return (
     <div id="quiz">
-      <div id="question">
-        <Timer key={activeQuestionIndex} timeout={5000} onTimeout={handleSkipQuestion} />
-        <h2>{activeQuestion.text}</h2>
-
-        <div id="answers">
-          {shuffleAnswers.map((answer, index) => {
-            return (
-              <div key={index} className="answer">
-                <button onClick={() => handleSelectedAnswer(answer)}>{answer}</button>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      <Question
+        key={activeQuestionIndex}
+        question={activeQuestion}
+        onSelectedAnswer={handleSelectedAnswer}
+        onSkipQuestion={handleSkipQuestion}
+      />
     </div>
   );
 };

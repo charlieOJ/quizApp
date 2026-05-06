@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const Timer = ({ timeout, onTimeout }) => {
+const Timer = ({ timeout, mode, onTimeout }) => {
   const [remainingTime, setRemainingTime] = useState(timeout);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ const Timer = ({ timeout, onTimeout }) => {
     return () => clearInterval(interval);
   }, []);
 
-  return <progress max={timeout} value={remainingTime} />;
+  return <progress max={timeout} value={remainingTime} className={mode} />;
 };
 
 export default Timer;
