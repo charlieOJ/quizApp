@@ -4,8 +4,10 @@ import QUESTIONS from "../data/questions";
 const Quiz = () => {
   const [userAnswers, setUserAnswers] = useState([]);
   const activeQuestionIndex = userAnswers.length;
-
   const activeQuestion = QUESTIONS[activeQuestionIndex];
+
+  const shuffleAnswers = [...activeQuestion.answers];
+  shuffleAnswers.sort(() => Math.random() - 0.5);
 
   return (
     <div id="quiz">
@@ -13,7 +15,7 @@ const Quiz = () => {
         <h2>{activeQuestion.text}</h2>
 
         <div id="answers">
-          {activeQuestion.answers.map((answer, index) => {
+          {shuffleAnswers.map((answer, index) => {
             return (
               <div key={index} className="answer">
                 <button onClick={e => setUserAnswers(prev => [...prev, answer])}>{answer}</button>
